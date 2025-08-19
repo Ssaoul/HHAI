@@ -1,97 +1,237 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# AI Home Training App
 
-# Getting Started
+A React Native mobile application for AI-powered home fitness training with Supabase backend integration.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 🚀 Features
 
-## Step 1: Start Metro
+- **🤖 AI Fitness Coach**: Personalized chat-based coaching for workout advice, nutrition tips, and motivation
+- **💪 Workout Library**: Categorized workouts with difficulty levels, equipment requirements, and calorie tracking
+- **📊 Progress Tracking**: Monitor weight, body fat percentage, and workout history with visual analytics
+- **🔐 Secure Authentication**: Email/password signup and login with Supabase Auth
+- **🎯 Exercise Database**: Detailed exercise instructions with sets, reps, and rest periods
+- **🏆 Achievement System**: Gamification with achievements and progress streaks
+- **📱 Responsive Design**: Beautiful UI optimized for both iOS and Android
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 🛠 Tech Stack
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- **Frontend**: React Native with TypeScript
+- **Backend**: Supabase (PostgreSQL, Authentication, Real-time)
+- **Navigation**: React Navigation (Stack & Tab Navigation)
+- **Icons**: React Native Vector Icons (Material Community Icons)
+- **State Management**: React Hooks
+- **Styling**: StyleSheet (React Native)
 
-```sh
-# Using npm
-npm start
+## 📋 Prerequisites
 
-# OR using Yarn
-yarn start
+- Node.js (v18 or higher)
+- npm or yarn
+- React Native development environment set up
+- Android Studio (for Android development)
+- Xcode (for iOS development, macOS only)
+- Supabase account
+
+## 🚧 Installation
+
+1. **Install dependencies**:
+```bash
+npm install
 ```
 
-## Step 2: Build and run your app
+2. **iOS specific setup** (macOS only):
+```bash
+cd ios && pod install && cd ..
+```
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## ⚙️ Configuration
+
+### 1. Create Supabase Project
+- Go to [supabase.com](https://supabase.com) and create a new project
+- Wait for the project to be fully set up
+
+### 2. Environment Variables
+Update the `.env` file with your Supabase credentials:
+```env
+SUPABASE_URL=your_supabase_project_url
+SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+### 3. Database Setup
+- Go to your Supabase dashboard
+- Navigate to **SQL Editor**
+- Copy and run the SQL from `supabase/schema.sql` file
+- This will create all necessary tables, policies, and sample data
+
+### 4. React Native Vector Icons Setup
+
+**For Android**:
+Add this to `android/app/build.gradle`:
+```gradle
+apply from: file("../../node_modules/react-native-vector-icons/fonts.gradle");
+```
+
+**For iOS** (if using iOS):
+- Follow the setup instructions for react-native-vector-icons
+- Add fonts to `Info.plist`
+
+## 🏃 Running the App
 
 ### Android
-
-```sh
-# Using npm
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+### iOS (macOS only)
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### Metro Bundler
+```bash
+npm start
+```
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## 📁 Project Structure
 
-## Step 3: Modify your app
+```
+AIHomeTraining/
+├── src/
+│   ├── lib/
+│   │   └── supabase.ts              # Supabase client configuration
+│   ├── navigation/
+│   │   ├── AuthNavigator.tsx        # Authentication flow navigation
+│   │   └── MainNavigator.tsx        # Main app navigation with tabs
+│   ├── screens/
+│   │   ├── auth/                    # Authentication screens
+│   │   │   ├── WelcomeScreen.tsx    # Onboarding screen
+│   │   │   ├── LoginScreen.tsx      # User login
+│   │   │   └── SignUpScreen.tsx     # User registration
+│   │   └── main/                    # Main app screens
+│   │       ├── HomeScreen.tsx       # Dashboard with stats
+│   │       ├── WorkoutsScreen.tsx   # Workout catalog
+│   │       ├── WorkoutDetailScreen.tsx # Individual workout details
+│   │       ├── ExerciseDetailScreen.tsx # Exercise information
+│   │       ├── ProgressScreen.tsx   # Progress tracking
+│   │       ├── AICoachScreen.tsx    # AI chat interface
+│   │       └── ProfileScreen.tsx    # User profile & settings
+├── supabase/
+│   └── schema.sql                   # Complete database schema
+├── App.tsx                          # Root component with auth logic
+├── .env                             # Environment variables
+└── README.md                        # This file
+```
 
-Now that you have successfully run the app, let's make changes!
+## 🗄️ Database Schema
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### Core Tables
+- **`profiles`** - Extended user profiles
+- **`workout_categories`** - Workout categorization (Strength, Cardio, Yoga, etc.)
+- **`workouts`** - Workout definitions with metadata
+- **`exercises`** - Exercise library with instructions
+- **`workout_exercises`** - Many-to-many workout-exercise relationships
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### User Data
+- **`workout_sessions`** - User workout history and tracking
+- **`user_progress`** - Weight, body fat, and measurement tracking
+- **`ai_coach_conversations`** - Chat history with AI coach
+- **`user_achievements`** - Achievement system progress
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### Security
+- Row Level Security (RLS) enabled on all user tables
+- Policies ensure users can only access their own data
+- Automatic profile creation trigger for new users
 
-## Congratulations! :tada:
+## 🎯 Key Features Detail
 
-You've successfully run and modified your React Native App. :partying_face:
+### Authentication Flow
+- Welcome screen with app introduction
+- Email/password registration with validation
+- Secure login with session management
+- Automatic profile creation on first signup
 
-### Now what?
+### AI Coach System
+- Context-aware responses for fitness questions
+- Workout recommendations based on user goals
+- Nutrition advice and meal planning tips
+- Motivation and progress encouragement
+- Conversation history persistence across sessions
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+### Workout Management
+- Browse workouts by category (Strength, Cardio, Yoga, HIIT)
+- Filter by difficulty level (Easy, Medium, Hard)
+- Detailed workout information with:
+  - Exercise list with sets/reps
+  - Equipment requirements
+  - Estimated duration and calories
+  - Difficulty indicators
+- Start workout sessions with tracking
 
-# Troubleshooting
+### Progress Analytics
+- Weight and body fat percentage logging
+- Historical progress visualization
+- Workout streak tracking
+- Achievement system with unlockable badges
+- Notes and observations for each entry
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## 🔧 Development
 
-# Learn More
+### Available Scripts
+- `npm start` - Start Metro bundler
+- `npm run android` - Run Android development build
+- `npm run ios` - Run iOS development build (macOS only)
+- `npm run lint` - Run ESLint
+- `npm test` - Run Jest tests
 
-To learn more about React Native, take a look at the following resources:
+### Code Style
+- TypeScript for type safety
+- ESLint for code quality
+- Prettier for formatting
+- Material Design principles for UI/UX
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## 🐛 Troubleshooting
+
+### Common Issues
+
+**Metro bundler issues**:
+```bash
+npx react-native start --reset-cache
+```
+
+**Android build issues**:
+```bash
+cd android && ./gradlew clean && cd ..
+```
+
+**iOS build issues** (macOS):
+```bash
+cd ios && pod install && cd ..
+```
+
+**Supabase connection issues**:
+- Verify `.env` file has correct credentials
+- Check if Supabase project is active
+- Ensure database schema was created successfully
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 🆘 Support
+
+For support and questions:
+- Check the troubleshooting section above
+- Review Supabase and React Native documentation
+
+## 🙏 Acknowledgments
+
+- [Supabase](https://supabase.com) for the backend infrastructure
+- [React Native](https://reactnative.dev) for the mobile framework
+- [React Navigation](https://reactnavigation.org) for navigation
+- [Material Community Icons](https://materialdesignicons.com/) for icons
