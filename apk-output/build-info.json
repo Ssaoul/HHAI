@@ -1,0 +1,29 @@
+{
+  "app_name": "AI Home Training",
+  "version": "1.0.0",
+  "version_code": 1,
+  "package": "com.aihometraining",
+  "build_date": "2025-09-18T13:22:35Z",
+  "bundle_size": "1891037",
+  "features": [
+    "Real AI Pose Detection",
+    "Camera Integration", 
+    "Exercise Analysis",
+    "4 Exercise Types (Pushup, Squat, Plank, Deadlift)",
+    "Form Scoring and Feedback",
+    "Mock Simulation Mode",
+    "Supabase Backend Integration"
+  ],
+  "permissions": [
+    "CAMERA",
+    "RECORD_AUDIO", 
+    "INTERNET",
+    "WRITE_EXTERNAL_STORAGE",
+    "READ_EXTERNAL_STORAGE"
+  ],
+  "requirements": {
+    "min_sdk": 21,
+    "target_sdk": 34,
+    "architecture": "arm64-v8a, armeabi-v7a, x86, x86_64"
+  }
+}
